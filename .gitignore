@@ -11,3 +11,6 @@
 !/example.csv
 !/journal.csv
 !/checks.md
+!/assets/
+/assets/*
+!/assets/claude-street-bets.png

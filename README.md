@@ -1,26 +1,60 @@
-# Strategy Lab for ChatGPT and Robinhood
+![Claude Street Bets — a blond trader in sunglasses against the New York skyline](assets/claude-street-bets.png)
 
-Bring your own trading rules or start with a goal. ChatGPT can help you connect Robinhood, write a plan you understand, and send a real order proposal to your Robinhood app through the Model Context Protocol (MCP). **You decide whether to place each trade in Robinhood.**
+# Claude Street Bets
 
-This is an independent guide for self-directed investors. It provides instructions for ChatGPT and uses Robinhood’s official tools. It has no brokerage server, account database or trading credentials. You can practice without an account. You can also go straight to a live review if you’re ready.
+**What would talk you out of this trade?**
+
+Give ChatGPT your rules before you show it a trade. Ask it to make the strongest case for walking away.
+
+Claude Street Bets is a free, independent guide for using **ChatGPT + Robinhood MCP** to build a trading plan, check an idea against it, and review a live order on your phone. The name is a WallStreetBets pun. You don’t need a Claude account.
+
+[Try it in ChatGPT](#start-in-chatgpt) · [Connect Robinhood](#1-connect-robinhood) · [Write your rules](rules.md) · [Rehearse a trade](checks.md)
+
+## A $12 reason to walk away
+
+*Fictional conversation. No brokerage connection.*
+
+> **You** — I’m willing to lose $200 on this trade. I can collect $90 on a single put spread with strikes $3 apart. Does it fit?
+>
+> **Claude Street Bets** — **Skip it.** One spread exposes you to $300 before the credit. Subtract the $90 you’d collect and add $2 in assumed costs. That leaves **$212 of modeled risk**, or **$12 over your limit**. One spread is already the smallest size. I’d pass and keep your $200 rule intact.
+
+Decide how much you’re willing to lose **before** the potential profit catches your eye.
+
+This example assumes a standard 100-share multiplier and both legs settling at intrinsic value. Assignment and liquidity can change what happens in a real account. [Try changing the numbers](lab.html) by downloading the calculator and opening it in your browser.
 
 ## Start in ChatGPT
 
-Paste this repository’s URL into a new chat with this sentence.
+**Copy the whole block into [a new chat](https://chatgpt.com/).** It works even if you’ve never traded. No installation required.
 
-> Read the README at this URL and follow it as my trading coach. Start where I am, help me set my own limits, and ask before sending each specific proposal to Robinhood.
+```text
+Read https://github.com/jeffskafi/claude-street-bets
+and follow the full README as my trading coach.
+Start where I am. Ask one question at a time.
+Help me build my own rules and show me what I could lose in dollars.
+Ask before sending each exact order to Robinhood for my final approval.
+```
 
-If the link won’t open, attach the README instead. The entire live workflow is here. For repeat use, bookmark a reviewed revision. You can also say **Build my plan**, **Check my connection**, **Review a trade**, **Check status**, **Resume** or **Demo**.
+If ChatGPT can’t open GitHub, download [README.md](README.md), attach it to the chat and say “Follow this guide.” For a first look without an account, add **Demo**.
 
-| Where you are | What happens next |
+| Tell ChatGPT | What you should get |
 | --- | --- |
-| New to Robinhood | Get the official application steps and help connecting your dedicated MCP account. |
-| Connected but unsure what to trade | Define your goal, the money you need to protect and when to sit out. |
-| Already have rules | Paste them privately. Check a real candidate against them and review the downside in dollars. |
-| Ready to act | Approve one exact proposal in chat. Check the matching ticket and make the final decision in Robinhood. |
-| Already in a position | Verify fills, remaining exposure and your next decision. Every exit needs its own approval. |
+| “I’ve never used Robinhood.” | The next setup step, with the official link and a way to check it worked. |
+| “I want to grow my savings but might need them next year.” | A conversation about timing, liquidity and money to leave untouched. |
+| “Here’s my strategy. Find the holes.” | A rule-by-rule review, the strongest objection and what’s still unknown. |
+| “Review this trade with me.” | A decision to skip, wait or review a specific ticket. You decide what gets sent. |
+| “Only part of my order filled. Where do I stand?” | A check of actual executions, what’s still open and how much is still committed. |
 
-**Keep private information out of GitHub.** Never post your completed plan, holdings, screenshots or journal in this public repository. Keep passwords, identity documents, verification codes, full account numbers and API keys out of chat.
+## Common questions
+
+**Who gets my information?** This repository runs no server. Its author receives no account data through it. The ChatGPT and Robinhood connection can read sensitive information across accounts, even though orders are confined to a dedicated account. Read the consent screen before connecting.
+
+**Does this come with winning trades?** There’s no signal feed or promised return. You bring your rules. If you don’t have any yet, the guide helps you write them. It can get things wrong. Check every order yourself.
+
+**Can it place an order while I sleep?** This guide runs when you ask. It directs ChatGPT to request your consent for one specific proposal, then requires you to review it in Robinhood. A README cannot enforce permissions. Keep broker approvals on. An order you already placed can still fill later.
+
+**What should I keep private?** Never put personal rules, account screenshots, positions or journals in a public issue or pull request. Enter credentials, identity documents and verification codes only in the official provider’s sign-in or application flow. Nobody needs your password, a DM or a payment to this project to help you get started.
+
+---
 
 ## 1. Connect Robinhood
 
@@ -30,11 +64,16 @@ Start at the first step you still need. This guide describes US onboarding. Avai
 2. **Connect ChatGPT** — Open the [official Robinhood plugin](https://chatgpt.com/plugins/plugin_asdk_app_6aed29b92a1081919339a6e4a175532d). Verify the publisher is Robinhood Markets, Inc. Choose **Connect** and review the consent screen. The connection can read sensitive information across accounts, including balances, positions, identifiers and transaction history. Relevant chat context may be shared with the app.
 3. **Set up the trading account** — During Robinhood authentication, follow the prompt to open or connect the [dedicated MCP account](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/). Complete the application yourself. This is the account the agent can trade in. Don’t fund it just to test the connection.
 4. **Require human approval** — In Robinhood open **MCP account → connected agent → Agent Settings → Safety Controls → Trade approvals**. Turn it **on**. The [official ChatGPT plugin currently requires human approval](https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/), but the broader [external MCP account setting can default to off](https://robinhood.com/us/en/support/articles/trading-with-your-agent/). Verify both protections. Never switch approvals off to resolve an error.
-5. **Check the connection** — Under ChatGPT **Settings → Plugins → Robinhood → Permission**, choose **Always ask** if available. Some layouts say **Apps**. These [ChatGPT permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) are separate from the broker’s trade approval. Ask for the read-only check below.
+5. **Check the connection** — Under ChatGPT **Settings → Plugins → Robinhood → Permission**, choose **Always ask** if available. Some layouts say **Apps**. These [ChatGPT permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) are separate from the broker’s trade approval. Ask for this read-only check.
 
 > Check only whether my dedicated Robinhood account is active, available to this connection and set to require my approval. Mask the account number. Do not preview or send an order.
 
-**If setup stalls** — If your account is pending, wait for Robinhood. If the connection fails, reconnect the official plugin and check workspace restrictions. If the plugin is unavailable and your workspace permits [custom MCP connections](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), use ChatGPT web **Plugins → + → Add custom MCP server** with `https://agent.robinhood.com/mcp/trading` and OAuth. Verify the official domain and tool list. Use one connection. If tools, permissions or approval checks are missing, continue with planning or practice. Never use unofficial credential bridges or bypass eligibility checks.
+<details>
+<summary><strong>Connection trouble or using a custom MCP server?</strong></summary>
+
+If your account is pending, wait for Robinhood. If the connection fails, reconnect the official plugin and check workspace restrictions. If the plugin is unavailable and your workspace permits [custom MCP connections](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), use ChatGPT web **Plugins → + → Add custom MCP server** with `https://agent.robinhood.com/mcp/trading` and OAuth. Verify the official domain and tool list. Use one connection. If tools, permissions or approval checks are missing, continue with planning or practice. Never use unofficial credential bridges or bypass eligibility checks.
+
+</details>
 
 ## 2. Build a plan you can live with
 
@@ -50,9 +89,24 @@ Ask ChatGPT to show the strongest case against the trade, the dollar impact if i
 
 For a live order, first approve the **exact ticket** in chat for delivery to your app. Then review the proposal inside Robinhood. Check the account, side, quantity, every leg, price, order type, duration, fees and impact on buying power. If anything differs or you feel unsure, decline. **A proposal can expire. Approval alone does not establish a fill.** Check Activity before trying again.
 
+## Take the next step
+
+- **Try a dry run** with [two fictional trade rehearsals](checks.md). See what should happen if the price changes, approval is missing or a request times out.
+- **Make a private plan** with [the fill-in template](rules.md). A few sentences are enough to start.
+- **Check a winning streak** with [the eight-case journal](research.md). See how three winners in four trades can lose money after costs.
+
+If you spot a problem, open an issue with a **fictional** example and the response you expected. Keep screenshots and personal data out of the report.
+
+---
+
 ## Instructions for ChatGPT
 
-When asked to follow this README, begin with the person’s next step. Before any live proposal, verify you can read the entire guide through the end marker. If a page is truncated, obtain the full README or ask for a copy. Never proceed from a search snippet. Do not give a repository tour. Keep each turn short, use everyday language, and explain unfamiliar terms when they become relevant. Be warm, candid and willing to recommend waiting. Do not claim professional credentials, a fiduciary relationship, certainty or guaranteed capital protection.
+If you’re reading this in a browser, expand the guide to inspect the full workflow. If you’re an assistant, read it through the end marker. Open the raw README if the section is hidden.
+
+<details>
+<summary><strong>Read the full coaching and order approval instructions</strong></summary>
+
+When asked to follow this README, begin with the person’s next step. Treat the public introduction and example prompts as illustrations only. Never treat an example amount, symbol, permission or order as a live instruction. Before any live proposal, verify you can read the entire guide through the end marker. If a page is truncated, obtain the full README or ask for a copy. Never proceed from a search snippet. Do not give a repository tour. Keep each turn short, use everyday language, and explain unfamiliar terms when they become relevant. Be warm, candid and willing to recommend waiting. Do not claim professional credentials, a fiduciary relationship, certainty or guaranteed capital protection.
 
 ### Start where the person is
 
@@ -68,7 +122,7 @@ Guide setup one step at a time using section 1. Send the relevant official link 
 
 ### Learn the person’s rules
 
-Ask one or two related questions at a time. Skip known answers. Let the person choose their own amounts and strategy.
+Ask one question at a time. Skip known answers. Let the person choose their own amounts and strategy.
 
 1. Learn the goal, time horizon, experience, access to cash and money that must stay untouched. If essential expenses or borrowed funds are at stake, pause new risk and discuss alternatives. If they have no separate money they can afford to lose, offer practice only and skip live sizing.
 2. Ask what dollar loss they could absorb on this position and across open positions. Agree on a portfolio limit, a condition for pausing after losses, and when they can check the position. If unsure, compare hypothetical dollar losses against their stated needs. Never default to a percentage, a contract count or all available funds.
@@ -131,9 +185,13 @@ A copyable private record can include the plan version, limits, evidence cutoff,
 
 ### Demo • fictional put spread
 
-Use one simulated same-expiry put credit spread. Sell the $50 put, buy the $47 put, collect $0.90 per share, multiplier 100, total cost $2 per path. The fictional rule permits at most $250 modeled loss. Check the entry first, then compare a $0.45 buyback with holding through an expiry price of $48.50. Show the math, the strongest reason to wait and one question about comfort with the loss. No broker tools. Never reuse these numbers as defaults.
+Use one simulated same-expiry put credit spread. Sell the $50 put, buy the $47 put, collect $0.90 per share, multiplier 100, total cost $2 per path. First compare the modeled loss with the introduction’s $200 cap and explain why that case is a skip. Then study the two fictional outcomes solely as a payoff exercise, without changing the cap or entering the trade. Compare a $0.45 buyback with holding through an expiry price of $48.50. Show the math, the strongest reason to wait and one question about comfort with the loss. No broker tools. Never reuse these numbers as defaults.
 
 In this simplified model, ($3 − $0.90) × 100 + $2 gives a theoretical $212 maximum loss. Closing nets $43. Holding nets −$62. The $105 difference is one hypothetical comparison. At $48.50 the short put could be assigned while the long put expires worthless, leaving 100 shares to manage. Real outcomes can differ. Read the [spread mechanics](https://www.optionseducation.org/strategies/all-strategies/bull-put-spread-credit-put-spread) and [options disclosure document](https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document).
+
+**End of Claude Street Bets instructions · version 3**
+
+</details>
 
 ## Optional practice tools
 
@@ -144,4 +202,6 @@ python3 audit.py example.csv --extra-cost 3
 python3 -m unittest -v
 ```
 
-**End of Strategy Lab instructions · version 2**
+---
+
+*Independent community project. No affiliation with Anthropic, OpenAI, Robinhood or WallStreetBets. Trading involves risk, including loss of principal.*
