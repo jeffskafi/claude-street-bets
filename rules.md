@@ -1,52 +1,70 @@
-# My private strategy
+# My trading plan
 
-Make a copy **outside the repository**. Complete only what applies to your question. Attach the copy with “Run my rules.” A paragraph in your own words works too. Use fictional identifiers if you prefer. Never include broker credentials or account numbers.
+Save a copy outside GitHub. Answer in your own words. “I’m not sure” is a useful answer. Leave out personal identifiers, account numbers, credentials and verification codes. A saved plan can describe your decisions. It cannot authorize a transaction.
 
-## 1. What I want to test
+## Start with three sentences
 
-- **Name and version**
-- **Question** — What single claim should the comparison test?
-- **Scope** — Screen only, paper entry, exit review or full replay?
-- **Instrument and contract details** — Include units and any multiplier.
-- **Decision time** — Session, cutoff, time zone and holiday treatment.
-- **Permitted evidence** — Attached data only, named public sources or an explicitly authorized market-data connection.
-- **When data expires** — Specify your own freshness rule. Say how to treat conflicting sources.
-
-## 2. My decision rules
-
-State what happens at equality. If multiple alternatives qualify, specify which one wins. Distinguish a failed condition from a value you could not observe.
-
-| Rule ID | Exact condition or calculation | Required or preference | If false | If unknown |
-| --- | --- | --- | --- | --- |
-| R1 | | | | |
-| R2 | | | | |
-| R3 | | | | |
-
-- **Logic** — Which conditions must all hold? Which are alternatives? Which take precedence?
-- **Conflicts** — What should happen if two actions qualify at once?
-- **No decision** — What information must be present before a conclusion is possible?
-
-## 3. My paper execution model
-
-Skip this section for a screen that only labels observations.
-
-- **Entry** — How do I select the instrument and compute a price?
-- **Fill evidence** — Which later observation, price, available quantity and time window count as a hypothetical fill? What makes an attempt unfilled?
-- **Risk and quantity** — How do I size the case, handle existing exposure and prevent reuse of committed capital?
-- **Costs** — Define fees, slippage and any carrying costs separately for each path. State whether each amount is per share, contract, spread or position.
-- **Exit** — Define checkpoint, trigger, price source and fallback for unavailable evidence. Include any exercise or assignment assumptions.
-- **Comparison** — What would I do instead with the same starting information and resources?
-
-## 4. What to keep
-
-- **Group** — Which cases share an event, expiry or other source of risk?
-- **Review** — What result would weaken my hypothesis? What fresh observations will I reserve for the next test?
-- **Output** — Specify what the session record should preserve and what should be omitted.
-
-## Example of a complete screen
-
-> Use only my fictional session data. At the end of each round, qualify an item if its final value is strictly above the previous round's final value **and** its count is at least 500. A known failure rules it out. Otherwise missing required data leaves the result unresolved. Screen only. No positions or pricing.
+> I want this money to help me ______ by ______.
 >
-> For the first item, the prior value was 20, final value 21 and count 500. For the second item, the prior and final values were both 20 and count was 610. For the third item, the prior value was 20, final value 21 and the count was unavailable.
+> I have to keep ______ available for ______.
+>
+> If I lost ______ on one position, it would mean ______ for me.
 
-Expected results in order are a match, a rejection at equality and an unresolved case. Delete this example before attaching your own rules. None of its values are defaults.
+If you have no separate money you can afford to risk, leave trade size blank and use a fictional example. If you have a plan already, attach it privately and ask which points below are still unclear.
+
+## Decide what fits
+
+| Question | My answer |
+| --- | --- |
+| What have I invested in before? Which products do I understand well enough to explain? | |
+| What is off limits, including money, borrowing or products? | |
+| How much of my separate budget am I willing to commit? | |
+| What is my maximum dollar loss on one position? Across all open positions and pending orders? | |
+| What existing investments could move against me at the same time? | |
+| When will I pause opening positions and reassess? | |
+| How often can I check positions? What will I do if I cannot get online? | |
+| What simpler alternative will I compare against, including waiting? | |
+
+## Turn the idea into verifiable rules
+
+Write down the version, date, time zone and first decision it covers. Keep prior versions with their original outcomes. Choose the relevant mode in chat each time. Planning, screening and practice never authorize a live order.
+
+| Decision | My rule | What would make me wait? |
+| --- | --- | --- |
+| Instruments and eligible market sessions | | |
+| Evidence source, timing and maximum quote age | | |
+| Entry conditions and events to avoid | | |
+| Size, worst-case exposure and concentration | | |
+| Price, order type, duration and costs | | |
+| When to review, reduce exposure or exit | | |
+| Expiration, assignment or gap risk if applicable | | |
+
+Mark which conditions are mandatory. Say whether all must hold, which are alternatives and what happens at equality. Describe what happens if two rules disagree. Do not assume an exit trigger guarantees an execution price.
+
+## Check one decision privately
+
+Ask ChatGPT to apply the plan to one candidate and show the strongest argument for waiting. Use the following prompts to check your own understanding.
+
+- What am I buying or selling, and why now?
+- What could I lose in dollars? What assumptions could make that figure too low?
+- How much is already committed? What would remain after this order?
+- What if the price gaps, the trade only partly fills, or I cannot exit?
+- What new evidence would change my mind? When will I review this?
+
+You can stop here. To request a real proposal, say so directly in chat. Check the complete ticket before authorizing delivery. Compare it with Robinhood’s own screen and decline any mismatch. A new order, including an exit, always needs new permission.
+
+## Private session note
+
+```text
+Plan version and goal
+Mode and decision time with zone
+Evidence sources and observation times
+Rule results and reason to act or wait
+Risk before and after, costs and remaining budget
+Exact ticket terms, if any
+Broker-reported status and verified fills, if any
+Open exposure and next check
+What I learned and what would change my mind
+```
+
+For a paper replay, add the simulated fill method, a comparison using the same information, missing outcomes and any overlapping cases. Keep these separate from live executions. See [the research guide](research.md).
