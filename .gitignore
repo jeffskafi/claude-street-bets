@@ -1,0 +1,12 @@
+# Keep personal sessions, local copies and credentials out of routine git adds.
+# This cannot protect edits to tracked templates. Keep filled copies elsewhere.
+/*
+!/.gitignore
+!/README.md
+!/rules.md
+!/research.md
+!/lab.html
+!/audit.py
+!/test_audit.py
+!/example.csv
+!/journal.csv

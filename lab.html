@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Put credit spread • Paper Strategy Lab</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:light; --ink:#172c3b; --muted:#526575; --line:#d6dede; --sea:#096c5a; --night:#102c39; --mint:#69e8c0; --peach:#ffad96 }
+body { margin:0; background:#f4f6f4; color:var(--ink); font:16px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+header, main { max-width:1120px; margin:auto; padding-inline:clamp(14px,3.5vw,36px) }
+header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-block:20px; font-weight:720; letter-spacing:-.025em }
+.brand { display:flex; align-items:center; gap:10px }
+.logo { background:var(--night); border-radius:10px; flex-shrink:0 }
+.tag { font:650 12px/1.4 system-ui,sans-serif; color:#436057; background:#e0ebe6; padding:5px 11px; border-radius:20px; white-space:nowrap }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(30px,4.2vw,47px); line-height:1.1; letter-spacing:-.052em; margin-bottom:10px }
+h2 { font-size:19px; line-height:1.35; letter-spacing:-.03em }
+.intro { padding:18px 0 25px; border-top:1px solid var(--line) }
+.intro p { color:var(--muted); max-width:710px; text-wrap:pretty }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(310px,34%); gap:18px; align-items:stretch }
+.sheet,.model,details { border-radius:20px; border:1px solid var(--line); background:white; min-width:0 }
+.sheet,.model { padding:clamp(18px,2.3vw,26px) }
+.sheet { display:flex; flex-direction:column; justify-content:space-between; background:var(--night); color:#fff; border-color:transparent; --muted:#c2d3d9; --line:#395561; --sea:var(--mint) }
+.between { display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap }
+.eyebrow { text-transform:uppercase; letter-spacing:.115em; font-weight:730; font-size:11px; color:var(--sea) }
+.small { font-size:13px; color:var(--muted); line-height:1.45 }
+.scores { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0 12px }
+.scores>div, #metrics>div { min-width:0 }
+.scores>div+div { border-left:1px solid var(--line); padding-left:clamp(14px,2.5vw,28px) }
+.scores span { font-size:14px; color:#ebf2f4; display:block }
+output { font-weight:680; letter-spacing:-.04em; overflow-wrap:anywhere }
+.scores output { font-size:clamp(25px,3vw,38px); line-height:1.23 }
+.scores output.large { font-size:clamp(17px,2vw,23px) }
+.negative { color:var(--peach) }
+.positive { color:var(--mint) }
+#difference { color:#edf5f6; font-size:14px; margin-bottom:17px }
+.chart { border-top:1px solid var(--line); padding-top:16px }
+#chart { display:block; width:100%; height:204px; cursor:crosshair; user-select:none; touch-action:pan-y }
+input,button { font:inherit; color:inherit; font-variant-numeric:tabular-nums }
+input[type=number] { width:100%; min-width:0; background:#f7f9f8; border:1px solid #bfccce; border-radius:9px; padding:10px; font-size:16px; font-weight:620; margin-top:6px }
+input[type=number][aria-invalid=true] { border-color:#ae3728; background:#ffefea; color:#702718 }
+input[type=range] { margin:0; width:100%; height:33px; cursor:pointer; accent-color:var(--mint) }
+label { display:block; font-size:14px; font-weight:580 }
+.price { padding-top:8px; border-top:1px solid var(--line) }
+.price output { font-size:20px; color:white }
+#metrics { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; border-top:1px solid var(--line); margin-top:10px; padding-top:14px }
+#metrics output { font-size:17px; display:block; letter-spacing:-.015em }
+.model h2 { font-size:20px }
+.model .small { margin-top:6px }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:16px 13px; margin:20px 0 }
+.fields label { min-width:0 }
+.wide { grid-column:1/-1 }
+button { cursor:pointer; font-size:13px; font-weight:640; border-radius:8px; color:var(--sea); padding:9px 12px; border:1px solid transparent; background:#e7f3ed }
+button:hover { background:#d7ece2 }
+:focus-visible { outline:3px solid #007c69; outline-offset:3px }
+.sheet :focus-visible { outline-color:var(--mint) }
+.stress { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 }
+#notice { color:#ffc8b7; font-weight:580; padding:20px 0 }
+#notice:empty { display:none }
+.fine { padding:18px 0 0; margin-top:20px; border-top:1px solid var(--line) }
+details { margin-top:18px; border-radius:14px; padding:16px 21px }
+summary { cursor:pointer; font-weight:660 }
+.math { display:grid; gap:12px; font-size:15px; color:var(--muted); margin-top:14px; max-width:850px }
+.math b { color:var(--ink) }
+footer { margin:16px 2px 32px; max-width:930px }
+@media(max-width:820px) {
+  .layout { grid-template-columns:1fr; gap:14px }
+  header,main { max-width:660px }
+  .scores output { font-size:32px }
+  .intro { padding:15px 0 20px }
+  .intro p { font-size:15px }
+}
+@media(max-width:490px) {
+  header { padding-block:13px; font-size:15px }
+  .brand { gap:7px }
+  .tag { font-size:11px; padding:5px 8px }
+  .sheet,.model { border-radius:16px; padding:15px }
+  .scores span,.small { font-size:12px }
+  .scores output { font-size:27px }
+  .scores { margin:15px 0 9px }
+  #chart { height:168px }
+  #metrics { gap:7px }
+  #metrics output { font-size:15px }
+  #difference { margin-bottom:14px; font-size:13px }
+  label { font-size:13px }
+  .eyebrow { font-size:10px }
+  .chart { padding-top:13px }
+  details { padding:15px }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" width="33" height="33" viewBox="0 0 33 33" aria-hidden="true">
+      <path d="M6 22h7l7-11h7" fill="none" stroke="#69e8c0" stroke-linecap="round" stroke-width="2.8"/>
+      <circle cx="13" cy="22" r="2.6" fill="white"/>
+    </svg>
+    Paper Strategy Lab
+  </div>
+  <span class="tag">Synthetic example</span>
+</header>
+<main>
+  <div class="intro">
+    <h1>Put credit spread</h1>
+    <p>Compare buying back a put credit spread early with holding it to expiration. Move the final stock price to see which outcome changes.</p>
+  </div>
+  <div class="layout">
+    <section class="sheet" aria-label="Hypothetical results">
+      <div class="between"><h2 class="eyebrow">Net profit or loss</h2><span class="small">1 spread · USD</span></div>
+      <div id="notice" role="alert"></div>
+      <div id="results">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="scores">
+            <div><span id="earlyLabel">Early buyback</span><output id="early" aria-labelledby="earlyLabel"></output></div>
+            <div><span id="holdLabel">At expiration</span><output id="hold" aria-labelledby="holdLabel"></output></div>
+          </div>
+          <p id="difference"></p>
+        </div>
+        <div class="chart">
+          <div class="between"><h2>Expiration payoff</h2><span class="small">After costs</span></div>
+          <svg id="chart" role="img" aria-label="Net expiration payoff by final stock price"></svg>
+        </div>
+      </div>
+      <div class="price">
+        <div class="between">
+          <label for="slider">Final stock price</label>
+          <output id="selected" for="slider"></output>
+        </div>
+        <input type="range" id="slider" step="0.01" min="44" max="53" value="48.50">
+      </div>
+      <div id="metrics">
+        <div><span class="small" id="lowLabel">Worst net</span><output id="low" aria-labelledby="lowLabel"></output></div>
+        <div><span class="small" id="evenLabel">Breakeven</span><output id="even" aria-labelledby="evenLabel"></output></div>
+        <div><span class="small" id="highLabel">Best net</span><output id="high" aria-labelledby="highLabel"></output></div>
+      </div>
+    </section>
+    <section class="model" aria-labelledby="modelTitle">
+      <div class="between"><h2 id="modelTitle">Assumptions</h2><button type="button" id="reset">Reset</button></div>
+      <p class="small">Prices in dollars per share. Both puts have the same expiration.</p>
+      <div class="fields">
+        <label>Short put strike<input id="short" inputmode="decimal" type="number" min="0.01" step="0.01" value="50.00" required></label>
+        <label>Long put strike<input id="long" inputmode="decimal" type="number" min="0.01" step="0.01" value="47.00" required></label>
+        <label>Entry credit<input id="credit" inputmode="decimal" type="number" min="0.01" step="0.01" value="0.90" required></label>
+        <label>Buyback debit<input id="debit" inputmode="decimal" type="number" min="0" step="0.01" value="0.45" required></label>
+        <label class="wide">Final stock price<input id="spot" inputmode="decimal" type="number" min="0" step="0.01" value="48.50" required></label>
+      </div>
+      <label>Total costs per spread in dollars<input id="costs" inputmode="decimal" type="number" min="0" step="0.01" value="2.00" required></label>
+      <div class="stress">
+        <button type="button" data-add="1">Add $1</button>
+        <button type="button" data-add="5">Add $5</button>
+        <button type="button" data-add="0">No costs</button>
+      </div>
+      <p class="small">Each scenario pays the same flat amount once. Increasing costs reduces both results equally.</p>
+      <p class="small fine">Runs entirely in this tab. Reset restores the example. No quotes, accounts or orders.</p>
+    </section>
+  </div>
+  <details>
+    <summary>How the numbers work</summary>
+    <div class="math">
+      <p><b>Early buyback.</b> Subtract the buyback debit from the entry credit, multiply by 100 shares and subtract total costs. The debit is a separate hypothetical price. A later stock move leaves that closed position unchanged.</p>
+      <p><b>At expiration.</b> Each put’s intrinsic value is the greater of zero and its strike minus the final stock price. Subtract the long put’s value from the short put’s value. Use that difference in place of the buyback debit in the same calculation.</p>
+      <p><b>Breakeven after costs.</b> Subtract the entry credit from the short strike and add costs divided by 100. If costs use up the entire credit, every price at or above the short strike breaks even. Higher costs leave a loss at every price.</p>
+      <p><b>Reading the chart.</b> The horizontal axis shows the final stock price. The vertical axis shows the net dollar outcome for one spread. The dot follows the selected price. The flat sections begin at the two strikes.</p>
+    </div>
+  </details>
+  <footer class="small">Educational illustration only. Options can lose money. The model assumes both legs settle at intrinsic value and ignores early assignment, exercise decisions, liquidity, financing and taxes. Actual outcomes can differ from these theoretical limits.</footer>
+</main>
+<noscript>This calculator needs JavaScript enabled in the browser.</noscript>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const fields = [...document.querySelectorAll('input[type="number"]')];
+const chart = byId('chart');
+const slider = byId('slider');
+const fmt = (dollars, signed=false, maxDigits=2) => {
+  const sign = dollars < 0 ? '−' : dollars > 0 && signed ? '+' : '';
+  return sign + '$' + Math.abs(dollars).toLocaleString('en-US', {
+    minimumFractionDigits: 2, maximumFractionDigits: maxDigits
+  });
+};
+let plot = null;
+function error(input, message) {
+  input.setAttribute('aria-invalid','true');
+  input.setAttribute('aria-describedby','notice');
+  byId('notice').textContent = message;
+  byId('results').hidden = true;
+  byId('metrics').style.display = 'none';
+  slider.disabled = true;
+  byId('selected').textContent = '—';
+  plot = null;
+}
+function render(keepRange = false) {
+  fields.forEach(input => {
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  });
+  // All form values are in dollars. Convert to integer cents before arithmetic.
+  const data = {};
+  for (const input of fields) {
+    const value = input.valueAsNumber;
+    const label = input.labels[0].textContent;
+    if (!Number.isFinite(value) || value < Number(input.min) || value > 999999.99 ||
+        Math.abs(value * 100 - Math.round(value * 100)) > 1e-7) {
+      return error(input, label + ' must be between ' + fmt(+input.min) + ' and $999,999.99 with up to two decimal places.');
+    }
+    data[input.id] = Math.round(value * 100);
+  }
+  const {short, long, credit, debit, spot, costs} = data;
+  const width = short - long;
+  if (width <= 0) return error(byId('short'), 'The short put strike must exceed the long put strike.');
+  if (credit >= width) return error(byId('credit'), 'The entry credit must be below the strike difference of ' + fmt(width / 100) + '.');
+  if (debit > width) return error(byId('debit'), 'For this illustration the buyback debit cannot exceed ' + fmt(width / 100) + ', the strike difference.');
+  byId('notice').textContent = '';
+  byId('results').hidden = false;
+  byId('metrics').style.display = '';
+  slider.disabled = false;
+  const high = credit * 100 - costs;
+  const low = high - width * 100;
+  const early = high - debit * 100;
+  const hold = high - Math.max(0, Math.min(width, short - spot)) * 100;
+  const delta = early - hold;
+  for (const [id,amount] of Object.entries({early,hold,low,high})) {
+    const el = byId(id);
+    el.textContent = fmt(amount / 100, true);
+    el.className = amount > 0 ? 'positive' : amount < 0 ? 'negative' : '';
+    el.classList.toggle('large',el.textContent.length > 9);
+  }
+  byId('difference').textContent = delta === 0 ? 'Both paths have the same net result.' :
+    (delta > 0 ? 'Buying back early' : 'Holding to expiration') + ' finishes ' + fmt(Math.abs(delta) / 100) + ' ahead in this example.';
+  byId('even').textContent = high < 0 ? 'None' : high === 0 ? '≥ ' + fmt(short / 100) :
+    fmt((short * 100 - high) / 10000, false, 4);
+  byId('selected').textContent = fmt(spot / 100);
+  const min = keepRange && plot ? plot.min : Math.min(spot, Math.max(0, long - width));
+  const max = keepRange && plot ? plot.max : Math.max(spot, Math.min(99999999, short + width));
+  slider.min = min / 100;
+  slider.max = max / 100;
+  slider.value = spot / 100;
+  slider.setAttribute('aria-valuetext', fmt(spot / 100));
+  plot = {min, max, low, high, short, long, spot, hold};
+  draw();
+}
+function draw() {
+  if (!plot) return;
+  const {min, max, low, high, short, long, spot, hold} = plot;
+  const w = chart.clientWidth, h = chart.clientHeight;
+  const compact = n => (n < 0 ? '−' : '') + '$' + Math.abs(n / 100).toFixed(2).replace(/\.00$/, '');
+  const labels = [low,0,high].map(compact);
+  const left = Math.max(...labels.map(s => s.length)) * 7 + 11;
+  const right = w - 9;
+  const top = 20, bottom = h - 34;
+  const x = n => left + (n - min) / (max - min) * (right - left);
+  const y = n => bottom - (n - low) / (Math.max(0, high) - low) * (bottom - top);
+  plot.left = left;
+  plot.right = right;
+  const zero = y(0);
+  const mint = '#69e8c0', peach = '#ffad96';
+  const stroke = hold >= 0 ? mint : peach;
+  const line = 'M' + left + ' ' + y(low) + ' H' + x(long) + ' L' + x(short) + ' ' + y(high) + ' H' + right;
+  const label = (a,b,anchor,t) => '<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="#c9dbe1" font-size="11">'+t+'</text>';
+  const grid = (a,b,c,d,color,dash='') => '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+  let svg = '<defs><linearGradient id="split" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="'+h+'">' +
+    '<stop offset="'+zero/h+'" stop-color="'+mint+'"/><stop offset="'+zero/h+'" stop-color="'+peach+'"/></linearGradient></defs>';
+  for (const n of [low,high,0]) {
+    if (n===0 && Math.min(Math.abs(y(high)-zero), Math.abs(y(low)-zero)) < 15) continue;
+    if (n===high && Math.abs(y(low)-y(high)) < 15) continue;
+    svg += label(left-9,y(n)+4,'end',compact(n));
+  }
+  svg += grid(left,zero,right,zero,'#65828f');
+  const gap = Math.max(...[min,max,long,short].map(n=>compact(n).length))*7 + 10;
+  let prev = left + gap;
+  for (const n of [long,short]) {
+    const xn = x(n);
+    svg += grid(xn,top,xn,bottom,'#42606c','3 4');
+    if (xn > prev + gap/2 && xn < right - gap*1.5) {
+      svg += label(xn,bottom+24,'middle',compact(n));
+      prev = xn + gap/2;
+    }
+  }
+  svg += label(left,bottom+24,'start',compact(min)) + label(right,bottom+24,'end',compact(max));
+  svg += '<path d="'+line+' V'+zero+' H'+left+' Z" fill="url(#split)" opacity=".13"/>';
+  svg += '<path d="'+line+'" fill="none" stroke="url(#split)" stroke-width="3.5" stroke-linejoin="round"/>';
+  svg += grid(x(spot),top-5,x(spot),bottom+5,'#e6f4f7','4 4');
+  svg += '<circle cx="'+x(spot)+'" cy="'+y(hold)+'" r="6" fill="'+stroke+'" stroke="white" stroke-width="2.5"/>';
+  chart.setAttribute('viewBox','0 0 '+w+' '+h);
+  chart.setAttribute('aria-label','Net payoff ranges from '+fmt(low/100)+' at or below '+fmt(long/100)+' to '+fmt(high/100)+' at or above '+fmt(short/100)+'. Selected result '+fmt(hold/100)+'.');
+  chart.innerHTML = svg;
+}
+function setSpot(value) {
+  byId('spot').value = (value / 100).toFixed(2);
+  render(true);
+}
+slider.addEventListener('input', () => setSpot(Math.round(+slider.value * 100)));
+chart.addEventListener('click', event => {
+  if (!plot) return;
+  const {min,max,left,right} = plot;
+  const u = (event.clientX - chart.getBoundingClientRect().left - left) / (right - left);
+  setSpot(Math.round(min + Math.max(0,Math.min(1,u)) * (max - min)));
+});
+fields.forEach(input => input.addEventListener('input', () => render()));
+document.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => {
+  const costs = byId('costs');
+  const extra = +button.dataset.add;
+  if (!extra) costs.value = '0.00';
+  else if (costs.validity.valid) costs.value = (costs.valueAsNumber + extra).toFixed(2);
+  render();
+}));
+byId('reset').addEventListener('click', () => {
+  fields.forEach(input => {input.value = input.defaultValue;});
+  render();
+});
+window.addEventListener('resize', draw);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+case_id,group_id,status,short_strike,long_strike,credit,close_debit,expiry_spot,cost_usd
+A1,A,FILLED,50,47,0.90,0.45,48.50,2
+A2,A,FILLED,70,65,1.35,1.15,72,2
+B1,B,FILLED,35,32.5,0.64,0.38,34.70,2
+C1,C,FILLED,90,86,1.24,2.00,85,2
+D1,D,FILLED,40,38,0.60,,41,2
+E1,E,PASS,,,,,,
+F1,F,INSUFFICIENT_DATA,,,,,,
+G1,G,UNFILLED,,,,,,
